@@ -1,0 +1,64 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "log-lens-cli"
+version = "1.0.0"
+description = "Parse, analyze, and visualize application logs — detect error patterns, frequency spikes, latency issues, and generate HTML dashboards"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [
+    { name = "Sanjay S", email = "sanjaysundarmurthy@gmail.com" },
+]
+keywords = [
+    "log", "analyzer", "parser", "monitoring", "observability",
+    "devops", "cli", "errors", "latency", "dashboard",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: System :: Logging",
+    "Topic :: System :: Monitoring",
+]
+dependencies = [
+    "click>=8.0",
+    "rich>=13.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+    "ruff>=0.4",
+]
+
+[project.scripts]
+log-lens = "log_lens.cli:cli"
+
+[project.urls]
+Homepage = "https://github.com/SanjaySundarMurthy/log-lens"
+Repository = "https://github.com/SanjaySundarMurthy/log-lens"
+Issues = "https://github.com/SanjaySundarMurthy/log-lens/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["log_lens"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 200
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
