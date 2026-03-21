@@ -1,4 +1,8 @@
-# log-lens
+﻿# log-lens
+
+[![CI](https://github.com/SanjaySundarMurthy/log-lens/actions/workflows/ci.yml/badge.svg)](https://github.com/SanjaySundarMurthy/log-lens/actions/workflows/ci.yml)
+[![Python](https://img.shields.io/pypi/pyversions/log-lens-cli)](https://pypi.org/project/log-lens-cli/)
+[![PyPI](https://img.shields.io/pypi/v/log-lens-cli)](https://pypi.org/project/log-lens-cli/)
 
 **Smart CLI log analyzer with auto-format detection, error clustering, anomaly detection, and health scoring.**
 
@@ -284,7 +288,7 @@ $ log-lens errors /var/log/nginx/error.log
 ```bash
 git clone https://github.com/SanjaySundarMurthy/log-lens.git
 cd log-lens
-pip install -e ".[dev]"
+pip install log-lens-cli
 pytest tests/ -v
 ```
 
@@ -301,3 +305,50 @@ pytest tests/ -v
 ## License
 
 MIT License — see [LICENSE](LICENSE) for details.
+
+
+## 🐳 Docker
+
+Run without installing Python:
+
+```bash
+# Build the image
+docker build -t log-lens .
+
+# Run
+docker run --rm log-lens --help
+
+# Example with volume mount
+docker run --rm -v ${PWD}:/workspace log-lens [command] /workspace
+```
+
+Or pull from the container registry:
+
+```bash
+docker pull ghcr.io/SanjaySundarMurthy/log-lens:latest
+docker run --rm ghcr.io/SanjaySundarMurthy/log-lens:latest --help
+```
+
+## 🤝 Contributing
+
+Contributions are welcome! Here's how:
+
+1. Fork the repository
+2. Create a feature branch: `git checkout -b feature/amazing-feature`
+3. Commit changes: `git commit -m 'Add amazing feature'`
+4. Push to branch: `git push origin feature/amazing-feature`
+5. Open a Pull Request
+
+Please ensure tests pass before submitting:
+
+```bash
+pip install log-lens-cli
+pytest -v
+ruff check .
+```
+
+## 🔗 Links
+
+- **PyPI**: [https://pypi.org/project/log-lens-cli/](https://pypi.org/project/log-lens-cli/)
+- **GitHub**: [https://github.com/SanjaySundarMurthy/log-lens](https://github.com/SanjaySundarMurthy/log-lens)
+- **Issues**: [https://github.com/SanjaySundarMurthy/log-lens/issues](https://github.com/SanjaySundarMurthy/log-lens/issues)
